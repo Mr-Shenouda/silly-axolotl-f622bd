@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام الماليون الأول | شنوده حربي فواز</title>
+    <!-- Google Fonts - Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f9fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header / Hero */
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 60px 0;
+            border-radius: 0 0 40px 40px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .hero-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1 1 400px;
+        }
+
+        .hero-text h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 20px;
+            color: #fbbf24;
+        }
+
+        .hero-text .author {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 20px;
+            border-right: 4px solid #fbbf24;
+            padding-right: 15px;
+        }
+
+        .hero-text .price {
+            background: rgba(251, 191, 36, 0.2);
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+
+        .hero-text .price span {
+            text-decoration: line-through;
+            font-size: 1.2rem;
+            color: #94a3b8;
+            margin-left: 10px;
+        }
+
+        .hero-image {
+            flex: 1 1 300px;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+            border: 3px solid #fbbf24;
+        }
+
+        /* Book Details Section */
+        .details {
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            margin-bottom: 50px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+        }
+
+        .details h2 {
+            font-size: 2rem;
+            color: #0f172a;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .details h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 80px;
+            height: 4px;
+            background: #fbbf24;
+            border-radius: 2px;
+        }
+
+        .details p {
+            font-size: 1.2rem;
+            color: #334155;
+            margin-bottom: 20px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .feature-item {
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-item::before {
+            content: '✓';
+            background: #fbbf24;
+            color: #0f172a;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Order Form Section */
+        .order-section {
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            margin-bottom: 50px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+        }
+
+        .order-section h2 {
+            font-size: 2rem;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        .order-section .subtitle {
+            color: #475569;
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+        }
+
+        .order-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 5px;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1e293b;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            transition: border 0.3s, box-shadow 0.3s;
+            background: #f8fafc;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #fbbf24;
+            box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.2);
+        }
+
+        .price-tag {
+            background: #fef3c7;
+            padding: 15px 25px;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 20px 0;
+            border: 2px dashed #fbbf24;
+        }
+
+        .price-tag small {
+            font-size: 1rem;
+            color: #64748b;
+        }
+
+        .btn-submit {
+            background: #fbbf24;
+            color: #0f172a;
+            font-weight: 700;
+            font-size: 1.4rem;
+            padding: 18px 30px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            font-family: 'Cairo', sans-serif;
+            letter-spacing: 1px;
+            border: 2px solid transparent;
+        }
+
+        .btn-submit:hover {
+            background: #f59e0b;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -10px #fbbf24;
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        /* honeypot field - hidden visually */
+        .hidden-field {
+            display: none;
+        }
+
+        /* Success message */
+        .success-message {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-top: 20px;
+            display: none;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 30px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            .hero-text .author {
+                border-right: none;
+                padding-right: 0;
+                border-bottom: 4px solid #fbbf24;
+                padding-bottom: 10px;
+                width: fit-content;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .order-form {
+                grid-template-columns: 1fr;
+            }
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            .details, .order-section {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1>نظام الماليون الأول<br>هندسة الأصول الرقمية في اقتصاد الذكاء الاصطناعي</h1>
+                <div class="author">شنوده حربي فواز</div>
+                <p>الكتاب الأكثر انتظارًا في عالم المال الرقمي والذكاء الاصطناعي</p>
+                <div class="price">
+                    ٥٠ جنيه <span>٤٠٠ جنيه</span>
+                </div>
+                <p style="margin-top: 20px;">لفترة محدودة – وفر ٣٥٠ جنيه</p>
+            </div>
+            <div class="hero-image">
+                <!-- ضع صورة الغلاف هنا بنفس المسار أو عدل الرابط -->
+                <img src="cover.jpg" alt="غلاف كتاب نظام الماليون الأول">
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <section class="details">
+            <h2>عن الكتاب</h2>
+            <p>يقدم <strong>شنوده حربي فواز</strong> في هذا العمل الفريد رؤية متكاملة عن كيفية تشكيل الأصول الرقمية في عصر يسيطر عليه الذكاء الاصطناعي. يجمع الكتاب بين التحليل المالي العميق والتقنيات الحديثة ليضع بين يديك خارطة طريق واضحة لبناء ثروة رقمية مستدامة.</p>
+            <p>سواء كنت مستثمرًا، رائد أعمال، أو حتى مبتدئًا في عالم العملات الرقمية والذكاء الاصطناعي، ستجد في هذا الكتاب الأدوات والمعرفة التي تحتاجها لفهم الأنظمة المالية القادمة.</p>
+            
+            <div class="features">
+                <div class="feature-item">هندسة الأصول الرقمية خطوة بخطوة</div>
+                <div class="feature-item">تطبيقات الذكاء الاصطناعي في التمويل</div>
+                <div class="feature-item">استراتيجيات الاستثمار في العصر الرقمي</div>
+                <div class="feature-item">تحليل المشاريع blockchain الناشئة</div>
+                <div class="feature-item">إدارة المخاطر في اقتصاد الذكاء الاصطناعي</div>
+                <div class="feature-item">رؤية 2030 للتمويل اللامركزي</div>
+            </div>
+        </section>
+
+        <section class="order-section">
+            <h2>احصل على نسختك الآن</h2>
+            <p class="subtitle">املأ البيانات وسيتم التواصل معك لتأكيد الطلب</p>
+            
+            <!-- نموذج Netlify Forms -->
+            <form class="order-form" name="book-order" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="return handleSubmit(event)">
+                <!-- حقل خفي لمنع السبام (honeypot) -->
+                <p class="hidden-field">
+                    <label>لا تملأ هذا الحقل إذا كنت إنساناً <input name="bot-field" /></label>
+                </p>
+                <input type="hidden" name="form-name" value="book-order" />
+                
+                <div class="form-group">
+                    <label for="name">الاسم الكامل *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">رقم التليفون *</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="address">العنوان بالتفصيل *</label>
+                    <textarea id="address" name="address" rows="3" required></textarea>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="email">البريد الإلكتروني *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="full-width" style="text-align: center;">
+                    <div class="price-tag">
+                        ٥٠ جنيه فقط <small>(بدلاً من ٤٠٠)</small>
+                    </div>
+                </div>
+                
+                <div class="full-width">
+                    <button type="submit" class="btn-submit">تأكيد الطلب</button>
+                </div>
+                
+                <div class="full-width">
+                    <div id="successMessage" class="success-message">
+                        تم استلام طلبك بنجاح! سنتواصل معك قريبًا على البريد أو الهاتف.
+                    </div>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <footer>
+        <p>© 2026 جميع الحقوق محفوظة – شنوده حربي فواز</p>
+        <p style="font-size: 0.9rem;">هندسة الأصول الرقمية في اقتصاد الذكاء الاصطناعي</p>
+    </footer>
+
+    <script>
+        // وظيفة بسيطة لإظهار رسالة النجاح بعد الإرسال (اختياري)
+        function handleSubmit(event) {
+            // Netlify سيتولى الإرسال، لكننا نعرض رسالة نجاح لمنع الالتباس
+            // في الحقيقة، Netlify سيعيد التوجيه إلى صفحة نجاح افتراضية أو يمكننا اعتراض الحدث.
+            // بدلاً من تعطيل الإرسال، نعرض رسالة بعد الإرسال عبر netlify.
+            // هذا المثال سيسمح للإرسال العادي، ثم نعرض رسالة إذا عادت الصفحة.
+            // لكن بما أن netlify سيعيد تحميل الصفحة، سنستخدم localStorage لتذكير.
+            
+            // يمكن استخدام fetch بدلاً من ذلك، لكن الأسهل هو ترك netlify يتولى الأمر.
+            // سنستخدم هنا localStorage لعرض رسالة بعد إعادة التوجيه.
+            localStorage.setItem('orderSuccess', 'true');
+            return true; // السماح للإرسال العادي
+        }
+
+        // عند تحميل الصفحة، تحقق من وجود رسالة نجاح
+        window.onload = function() {
+            if (localStorage.getItem('orderSuccess') === 'true') {
+                document.getElementById('successMessage').style.display = 'block';
+                localStorage.removeItem('orderSuccess');
+                // إخفاء الرسالة بعد 5 ثوانٍ
+                setTimeout(() => {
+                    document.getElementById('successMessage').style.display = 'none';
+                }, 5000);
+            }
+        };
+    </script>
+
+    <!-- ملاحظة: netlify forms سيتعامل مع البيانات ويمكن إعداد إشعار بريد إلكتروني من لوحة التحكم -->
+</body>
+</html>
